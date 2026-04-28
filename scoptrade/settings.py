@@ -272,6 +272,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:8001",
     "http://127.0.0.1:3001",
     "https://scopstrade.vercel.app",
+    "https://scopstrade.netlify.com",
+    "https://scoptrades.netlify.app",
     "https://scopstrade.com",
     "https://www.scopstrade.com",
     "https://scoptrade-backend.vercel.app",
