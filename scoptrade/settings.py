@@ -274,6 +274,7 @@ CORS_ALLOWED_ORIGINS = [
     "https://scopstrade.vercel.app",
     "https://scopstrade.netlify.com",
     "https://scoptrades.netlify.app",
+    "https://scopstrade-fe.onrender.com",
     "https://scopstrade.com",
     "https://www.scopstrade.com",
     "https://scoptrade-backend.vercel.app",
