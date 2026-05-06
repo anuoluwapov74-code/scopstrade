@@ -3,6 +3,8 @@ from django.contrib.auth.decorators import login_required
 from functools import wraps
 
 
+
+
 def admin_required(view_func):
     """Require user to be authenticated, active, and a superuser."""
     @wraps(view_func)
