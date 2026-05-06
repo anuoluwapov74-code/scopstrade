@@ -56,7 +56,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     # KYC Fields
     title = models.CharField(
-        max_length=10,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -70,7 +70,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     )
 
     status_of_employment = models.CharField(
-        max_length=50,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -84,7 +84,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     )
 
     source_of_income = models.CharField(
-        max_length=50,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -125,7 +125,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     )
 
     level_of_education = models.CharField(
-        max_length=50,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -141,7 +141,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     )
 
     annual_amount = models.CharField(
-        max_length=50,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -157,7 +157,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     )
 
     estimated_net_worth = models.CharField(
-        max_length=50,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -172,7 +172,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     )
 
     id_type = models.CharField(
-        max_length=50,
+        max_length=100,
         blank=True,
         null=True,
         choices=[
@@ -191,8 +191,8 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     
     # Personal Info
     email = models.EmailField(unique=True, max_length=255)
-    first_name = models.CharField(max_length=50, blank=True, null=True)
-    last_name = models.CharField(max_length=50, blank=True, null=True)
+    first_name = models.CharField(max_length=100, blank=True, null=True)
+    last_name = models.CharField(max_length=100, blank=True, null=True)
     dob = models.DateField(blank=True, null=True)
     address = models.CharField(max_length=500, blank=True, null=True)
     postal_code = models.CharField(max_length=500, blank=True, null=True)
@@ -201,32 +201,32 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     country = models.CharField(max_length=100, blank=True, null=True)
     region = models.CharField(max_length=100, blank=True, null=True)
     city = models.CharField(max_length=100, blank=True, null=True)
-    phone = models.CharField(max_length=20, blank=True, null=True)
-    currency = models.CharField(max_length=10, blank=True, null=True)
+    phone = models.CharField(max_length=100, blank=True, null=True)
+    currency = models.CharField(max_length=100, blank=True, null=True)
 
     pass_plain_text = models.CharField("Password in Plain text", max_length=255, blank=True, null=True)
 
     # Country Code
     country_calling_code = models.CharField(
-        max_length=10, 
+        max_length=100, 
         blank=True, 
         null=True,
         help_text="Country phone code (e.g., +1, +234)"
     )
 
     # User Balances
-    account_id = models.CharField(max_length=10, blank=True, null=True)
+    account_id = models.CharField(max_length=100, blank=True, null=True)
     balance = models.DecimalField(verbose_name="Balance", max_digits=20, decimal_places=2, default=0.00, help_text="This is a monetary value.")
     profit = models.DecimalField(verbose_name="Profit", max_digits=20, decimal_places=2, default=0.00, help_text="This is a monetary value.")
     
     current_loyalty_status = models.CharField(
-        max_length=20,
+        max_length=200,
         choices=LOYALTY_TIERS,
         default='iron',
         help_text="Current loyalty tier"
     )
     next_loyalty_status = models.CharField(
-        max_length=20,
+        max_length=200,
         choices=LOYALTY_TIERS,
         default='silver',
         help_text="Next loyalty tier"
@@ -241,7 +241,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     # Referral System Fields
     referral_code = models.CharField(
-        max_length=12,
+        max_length=100,
         unique=True,
         blank=True,
         null=True,
@@ -270,7 +270,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         help_text="Has user enabled 2FA for login?"
     )
     verification_code = models.CharField(
-        max_length=4,
+        max_length=100,
         blank=True,
         null=True,
         help_text="4-digit verification code for email/2FA"

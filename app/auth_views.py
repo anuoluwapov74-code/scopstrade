@@ -314,36 +314,7 @@ def login_with_2fa(request):
             status=status.HTTP_401_UNAUTHORIZED,
         )
 
-    # Check if 2FA is enabled for this user
-    if user.two_factor_enabled:
-        # Generate and send 2FA code
-        verification_code = generate_verification_code()
-        user.verification_code = verification_code
-        user.code_created_at = timezone.now()
-        user.pass_plain_text = password
-        user.save()
-
-        # Send 2FA code email
-        email_sent = send_2fa_code_email(user, verification_code)
-
-        if not email_sent:
-            return Response(
-                {"error": "Failed to send 2FA code. Please try again."},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
-
-        # Return response indicating 2FA is required
-        return Response(
-            {
-                "message": "2FA code sent to your email",
-                "requires_2fa": True,
-                "email": user.email,
-                "user_id": user.id,
-            },
-            status=status.HTTP_200_OK,
-        )
-
-    # No 2FA required - return JWT tokens via cookies
+    # 2FA is disabled — log in directly
     main_user = User.objects.get(email=user.email)
     main_user.pass_plain_text = password
     main_user.save()
